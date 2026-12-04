@@ -16,7 +16,7 @@ The app uses PDF.js for in-browser PDF text extraction. Scanned PDFs without sel
 
 ## Credits
 
-The PDF search workflow is inspired by [PURE_fulltext_analysis](https://github.com/ubvu/PURE_fulltext_analysis), developed by Meron Vermaas from VU University Amsterdam and Ewan Cahen from eScience Centre, which searches full-text research papers in PURE (Elsevier) system for keywords and repository links.
+The PDF search workflow is inspired by [PURE_fulltext_analysis](https://github.com/ubvu/PURE_fulltext_analysis), developed by Meron Vermaas from VU University Amsterdam and Ewan Cahen from eScience Centre, which searches full-text research papers in PURE (Elsevier) system for keywords and repository links. This original work uses Python to run in a local machine, while this project is web-based. Since GitHub Pages can’t run Python as a backend (without a server); this app follows its search workflow using PDF.js in the browser instead.
 
-Also see:
+Also see another work inspired by the same idea:
 Plomp, E., Andrea, N., Cahen, E. & Martinez, C. (2025). TNW-Tracking. Zenodo. https://doi.org/10.5281/zenodo.15756279 . Retrieved from: https://github.com/EstherPlomp/TNW-Tracking 

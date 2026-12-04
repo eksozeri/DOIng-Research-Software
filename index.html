@@ -1,13 +1,80 @@
-<!-- index.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f3ef">
+    <meta name="description" content="Find software links in research papers and read the 100 words around each mention.">
+    <title>DOIng Research Software — Find mentions in PDFs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="DOIng Research Software home">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span>DOIng <span class="brand-light">Research Software</span></span>
+      </a>
+      <span class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span> Private by design</span>
+    </header>
 
-<!-- Import the required libraries -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Research software discovery</p>
+          <h1 id="page-title">Find the software<br>behind the research.</h1>
+          <p class="intro-description">Search a paper for software links and see each mention in context — 100 words before and after.</p>
+        </div>
+        <div class="intro-art" role="img" aria-label="Research software page illustration"></div>
+        <div class="intro-index" aria-hidden="true">01 <span>—</span> PDF ANALYSIS</div>
+      </section>
 
-<!-- Create a form to upload the PDF -->
-<form id="upload-form" action="/upload" method="post" enctype="multipart/form-data">
-  <input type="file" id="file" name="file">
-  <button type="submit">Upload</button>
-</form>
+      <section class="workspace" aria-label="Search a PDF">
+        <div class="workspace-heading">
+          <div>
+            <p class="section-kicker">Your document</p>
+            <h2>Explore a full text</h2>
+          </div>
+          <span class="local-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2.5 3.6v3.7c0 3.3 2.3 5.7 5.5 7.2 3.2-1.5 5.5-3.9 5.5-7.2V3.6L8 1.5Z"/><path d="m5.6 7.8 1.6 1.6 3.3-3.5"/></svg> Runs in your browser</span>
+        </div>
 
-<!-- Create a div to display the results -->
-<div id="results"></div>
+        <form id="search-form">
+          <label class="drop-zone" id="drop-zone" for="pdf-file" tabindex="0">
+            <input id="pdf-file" name="pdf" type="file" accept=".pdf,application/pdf" aria-describedby="file-hint">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg>
+            </span>
+            <span class="drop-title" id="file-name">Drop a PDF here or <span>browse files</span></span>
+            <span class="drop-hint" id="file-hint">PDF documents only · Your file never leaves this device</span>
+          </label>
+
+          <div class="search-controls">
+            <label class="query-field" for="search-query">
+              <span>Search for</span>
+              <span class="input-wrap">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+                <input id="search-query" name="query" type="text" value="github.com/" required autocomplete="off" spellcheck="false">
+              </span>
+            </label>
+            <button id="search-button" class="search-button" type="submit">
+              <span>Search document</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+            </button>
+          </div>
+        </form>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <section id="results" class="results" aria-label="Search results" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Supporting discoverable research software.</span>
+      <span>Inspired by <a href="https://github.com/ubvu/PURE_fulltext_analysis" target="_blank" rel="noreferrer">PURE full-text analysis</a></span>
+    </footer>
+  </body>
+</html>

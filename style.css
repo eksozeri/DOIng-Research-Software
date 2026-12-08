@@ -454,6 +454,136 @@ h1 {
   display: none;
 }
 
+.doi-workspace {
+  margin-top: -30px;
+}
+
+.doi-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.doi-action .drop-hint {
+  margin-top: 0;
+  line-height: 1.5;
+}
+
+.metadata-card {
+  overflow: hidden;
+  border: 1px solid #e8ebe7;
+  border-radius: 8px;
+  background: #fdfefd;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+.metadata-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.metadata-table th,
+.metadata-table td {
+  padding: 14px 17px;
+  border-bottom: 1px solid #e9ede8;
+  vertical-align: top;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.metadata-table th {
+  width: 178px;
+  background: #fafbf9;
+  color: #647168;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.metadata-table td {
+  color: #344239;
+}
+
+.metadata-table tbody tr:last-child th,
+.metadata-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.metadata-authors {
+  display: grid;
+  gap: 12px;
+}
+
+.metadata-author + .metadata-author {
+  padding-top: 11px;
+  border-top: 1px solid #edf0ec;
+}
+
+.author-name {
+  margin-bottom: 3px;
+  color: #2f3d34;
+  font-weight: 700;
+}
+
+.author-detail {
+  color: #69766d;
+  font-size: 11px;
+}
+
+.author-detail a,
+.doi-link {
+  color: #3e7652;
+  text-decoration-color: #b7cbb9;
+  text-underline-offset: 3px;
+}
+
+.metadata-abstract {
+  white-space: pre-wrap;
+}
+
+.metadata-empty {
+  color: #929b94;
+  font-style: italic;
+}
+
+.metadata-more {
+  border-top: 1px solid #e8ebe7;
+}
+
+.metadata-more summary {
+  padding: 13px 17px;
+  color: #526e5a;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  list-style-position: inside;
+}
+
+.metadata-more[open] summary {
+  border-bottom: 1px solid #e9ede8;
+}
+
+.metadata-more .metadata-table th {
+  width: 178px;
+  text-transform: none;
+}
+
 .results {
   margin-top: 24px;
   padding-top: 23px;
@@ -639,8 +769,34 @@ h1 {
     grid-template-columns: 1fr;
   }
 
+  .doi-workspace {
+    margin-top: -18px;
+  }
+
+  .doi-action {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 13px;
+  }
+
   .search-button {
     width: 100%;
+  }
+
+  .metadata-table th,
+  .metadata-more .metadata-table th {
+    width: 105px;
+    padding: 12px 10px;
+    font-size: 9px;
+  }
+
+  .metadata-table td {
+    padding: 12px 10px;
+    font-size: 11px;
+  }
+
+  .metadata-more summary {
+    padding-inline: 10px;
   }
 
   .site-footer {

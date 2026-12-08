@@ -81,20 +81,20 @@
           </div>
 
           <form id="doi-form">
-            <label class="query-field" for="doi-input">
-              <span>Enter DOI</span>
-              <span class="input-wrap">
-                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
-                <input id="doi-input" name="doi" type="text" placeholder="10.1038/s41586-020-2649-2" required autocomplete="off" spellcheck="false" aria-describedby="doi-hint">
-              </span>
-            </label>
-            <div class="doi-action">
-              <span id="doi-hint" class="drop-hint">Enter a DOI or a doi.org link. Metadata is retrieved from Crossref.</span>
+            <div class="search-controls">
+              <label class="query-field" for="doi-input">
+                <span>Enter DOI</span>
+                <span class="input-wrap">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+                  <input id="doi-input" name="doi" type="text" placeholder="10.1038/s41586-020-2649-2" required autocomplete="off" spellcheck="false" aria-describedby="doi-hint">
+                </span>
+              </label>
               <button id="doi-button" class="search-button" type="submit">
                 <span>Get metadata</span>
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
               </button>
             </div>
+            <p id="doi-hint" class="drop-hint doi-hint">Enter a DOI or a doi.org link. Metadata is retrieved from Crossref.</p>
           </form>
 
           <div id="doi-status" class="status" role="status" aria-live="polite"></div>

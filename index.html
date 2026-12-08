@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4f3ef">
-    <meta name="description" content="Find software links in research papers and read the 100 words around each mention.">
-    <title>DOIng Research Software — Find mentions in PDFs</title>
+    <meta name="description" content="Find software links in research PDFs and retrieve publication metadata from Crossref using a DOI.">
+    <title>DOIng Research Software — PDF search and DOI metadata</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
           <p class="intro-description">Search a paper for software links and see each mention in context — 100 words before and after.</p>
         </div>
         <div class="intro-art" role="img" aria-label="Research software page illustration"></div>
-        <div class="intro-index" aria-hidden="true">01 <span>—</span> PDF ANALYSIS</div>
+        <div class="intro-index" aria-hidden="true">01 <span>—</span> PDF &amp; DOI ANALYSIS</div>
       </section>
 
       <section class="workspace" aria-label="Search a PDF">
@@ -70,6 +70,36 @@
         <div id="status" class="status" role="status" aria-live="polite"></div>
         <section id="results" class="results" aria-label="Search results" aria-live="polite"></section>
       </section>
+
+        <section class="workspace doi-workspace" aria-labelledby="doi-title">
+          <div class="workspace-heading">
+            <div>
+              <p class="section-kicker">Publication metadata</p>
+              <h2 id="doi-title">Look up a publication</h2>
+            </div>
+            <span class="local-badge">Crossref REST API</span>
+          </div>
+
+          <form id="doi-form">
+            <label class="query-field" for="doi-input">
+              <span>Enter DOI</span>
+              <span class="input-wrap">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8"/><path d="m13 13 4 4"/></svg>
+                <input id="doi-input" name="doi" type="text" placeholder="10.1038/s41586-020-2649-2" required autocomplete="off" spellcheck="false" aria-describedby="doi-hint">
+              </span>
+            </label>
+            <div class="doi-action">
+              <span id="doi-hint" class="drop-hint">Enter a DOI or a doi.org link. Metadata is retrieved from Crossref.</span>
+              <button id="doi-button" class="search-button" type="submit">
+                <span>Get metadata</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <div id="doi-status" class="status" role="status" aria-live="polite"></div>
+          <section id="doi-results" class="results" aria-label="Publication metadata" aria-live="polite"></section>
+        </section>
     </main>
 
     <footer class="site-footer">

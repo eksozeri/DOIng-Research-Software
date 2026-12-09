@@ -13,9 +13,9 @@ https://eksozeri.github.io/DOIng-Research-Software/
 
 Download the repository in your laptop. Open `index.html` in a browser with an internet connection. 
 
-PDF.js is loaded from cdnjs to read the PDF; the selected document is processed in the browser and is not uploaded.
+[PDF.js](https://github.com/mozilla/pdf.js/) is loaded from [cdnjs](https://cdnjs.com/) to read the PDF; the selected document is processed in the browser and is not uploaded.
 
-The [Crossref Rest API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/tips-for-using-the-crossref-rest-api/) is a publicly available way to get metadata of publications, the results are displayed on your browser page in an orderly fashion.
+The [Crossref Rest API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/tips-for-using-the-crossref-rest-api/) is a publicly available service to get metadata of publications, the results are displayed on your browser page in an orderly fashion.
 
 ## You can fork, modify and publish on your GitHub Pages
 
@@ -27,7 +27,7 @@ This project is published with an MIT license, so you can simply re-use it, modi
 
 ## Limitations
 
-The app uses PDF.js for in-browser PDF text extraction. Scanned PDFs without selectable text are not OCR-processed, therefore cannot be reviewed with this method.
+The app uses [PDF.js](https://github.com/mozilla/pdf.js/) for in-browser PDF text extraction. Scanned PDFs without selectable text are not OCR-processed, therefore cannot be reviewed with this method.
 
 ## Credits
 
